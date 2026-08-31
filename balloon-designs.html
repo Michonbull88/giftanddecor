@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Party with Style balloon designs and quote request.">
+  <title>Balloon Designs | Party with Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar"><div class="container topbar-inner"><span>Balloon styling for parties, launches, weddings & corporate events</span><div class="topbar-links"><a href="index.html">Online shop</a></div></div></div>
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand"><img src="assets/party-with-style-logo.png" alt="Party with Style"></a>
+      <div class="header-spacer"></div>
+      <div class="header-actions"><a class="btn btn-primary small-btn" href="index.html#shop">Shop Online</a></div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+    </div>
+    <nav class="category-nav" id="categoryNav"><div class="container category-nav-inner"><a class="category-link" href="index.html">Home</a><a class="category-link" href="index.html#shop">Shop</a><a class="category-link active" href="#designs">Balloon Designs</a><a class="category-link" href="#quote">Request a Quote</a></div></nav>
+  </header>
+
+  <main>
+    <section class="balloon-hero">
+      <div class="container balloon-hero-grid">
+        <div>
+          <span class="eyebrow">BALLOON DESIGNS</span>
+          <h1>Tell us the occasion. <span>We’ll style the moment.</span></h1>
+          <p>Browse popular balloon design types and indicative price ranges, then complete the quote questionnaire for official pricing.</p>
+          <a class="btn btn-primary" href="#quote">Request official quote</a>
+          <small class="price-note">Design ranges shown exclude setup fee and transport.</small>
+        </div>
+        <div class="balloon-collage">
+          <img src="assets/garland-backdrop.png" alt="Balloon garland with backdrop">
+          <img src="assets/half-garland.png" alt="Half balloon garland">
+          <img src="assets/balloon-bouquet.png" alt="Balloon bouquet">
+        </div>
+      </div>
+    </section>
+
+    <section class="design-section" id="designs">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow pink">DESIGN GUIDE</span><h2>Popular balloon options</h2><p>Use these as a guide. Final pricing depends on size, colours, venue, setup and transport.</p></div>
+        </div>
+        <div class="design-grid">
+          <article class="design-card"><img src="assets/garland-backdrop.png" alt=""><div><h3>Garland with Backdrop</h3><strong>R4,900 – R6,500</strong><button class="quote-design-btn" data-design="Garland with Backdrop">Request this design</button></div></article>
+          <article class="design-card"><img src="assets/garland-arches.png" alt=""><div><h3>Garland Arches</h3><strong>R2,500 – R2,800</strong><button class="quote-design-btn" data-design="Garland Arches">Request this design</button></div></article>
+          <article class="design-card"><img src="assets/half-garland.png" alt=""><div><h3>Half Garland</h3><strong>R1,800 – R2,000</strong><button class="quote-design-btn" data-design="Half Garland">Request this design</button></div></article>
+          <article class="design-card"><img src="assets/balloon-pillar.png" alt=""><div><h3>Balloon Pillar</h3><strong>R500 – R650 each</strong><button class="quote-design-btn" data-design="Balloon Pillar">Request this design</button></div></article>
+          <article class="design-card"><img src="assets/standard-arch.png" alt=""><div><h3>Standard Arch</h3><strong>R1,400 – R1,900</strong><button class="quote-design-btn" data-design="Standard Arch">Request this design</button></div></article>
+          <article class="design-card"><img src="assets/balloon-bunches.png" alt=""><div><h3>Balloon Bunches</h3><strong>R150 – R200</strong><button class="quote-design-btn" data-design="Balloon Bunches">Request this design</button></div></article>
+          <article class="design-card"><img src="assets/balloon-bouquet.png" alt=""><div><h3>Balloon Bouquet</h3><strong>R550 each</strong><button class="quote-design-btn" data-design="Balloon Bouquet">Request this design</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section" id="quote">
+      <div class="container quote-grid">
+        <div class="quote-copy">
+          <span class="eyebrow">OFFICIAL PRICING</span>
+          <h2>Balloon design quote request</h2>
+          <p>Complete the information below and submit it to the balloon team. The form mirrors the information requested in the supplied balloon order sheet.</p>
+          <div class="quote-help">
+            <strong>What happens next?</strong>
+            <p>Your requirements are reviewed, then an official quotation can be prepared including setup and transport where applicable.</p>
+          </div>
+        </div>
+
+        <form class="quote-form" id="balloonQuoteForm">
+          <div class="two-col">
+            <label>Client / Company<input name="client" required></label>
+            <label>Contact person<input name="contact" required></label>
+          </div>
+          <div class="two-col">
+            <label>Telephone<input type="tel" name="tel" required></label>
+            <label>Email address<input type="email" name="email" required></label>
+          </div>
+          <div class="two-col">
+            <label>Date of function<input type="date" name="functionDate" required></label>
+            <label>Delivery / setup date<input type="date" name="deliveryDate"></label>
+          </div>
+          <label>Preferred design
+            <select name="design" id="designSelect">
+              <option value="">Select a design</option>
+              <option>Garland with Backdrop</option>
+              <option>Garland Arches</option>
+              <option>Half Garland</option>
+              <option>Balloon Pillar</option>
+              <option>Standard Arch</option>
+              <option>Balloon Bunches</option>
+              <option>Balloon Bouquet</option>
+              <option>Custom / Other</option>
+            </select>
+          </label>
+          <label>Delivery address<textarea name="address" rows="3"></textarea></label>
+          <div class="three-col">
+            <label>Collection / Delivery
+              <select name="collectionDelivery"><option>Delivery</option><option>Collection</option></select>
+            </label>
+            <label>Stand required?
+              <select name="stand"><option>No</option><option>Yes</option></select>
+            </label>
+            <label>Maintenance?
+              <select name="maintenance"><option>No</option><option>Yes</option></select>
+            </label>
+          </div>
+          <label>Hi-float required?<select name="hifloat"><option>No</option><option>Yes</option><option>Not sure</option></select></label>
+          <label>Colours, theme, size and notes<textarea name="notes" rows="5" placeholder="Tell us about the function, colour palette, theme, venue and any special requirements..."></textarea></label>
+          <button class="btn btn-primary btn-block" type="submit">Submit quote request</button>
+          <small class="form-disclaimer">Prototype form: connect this submission to your email, CRM or online shop backend before launch.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="assets/party-with-style-logo.png" alt="Party with Style"><p>Partyware, themed ranges and balloon styling.</p></div>
+      <div><h4>Shop</h4><a href="index.html#shop">Party ranges</a><a href="#designs">Balloon designs</a></div>
+      <div><h4>Quote</h4><a href="#quote">Request a balloon quote</a><a href="index.html">Back to online shop</a></div>
+      <div><h4>Note</h4><p>Balloon price ranges exclude setup fee and transport.</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Party with Style</span><span>Front-end prototype</span></div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

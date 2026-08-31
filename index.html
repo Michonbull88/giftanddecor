@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Party with Style online shop - partyware, themed ranges, accessories and balloon designs.">
+  <title>Party with Style | Online Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Party supplies, themed ranges & balloon designs</span>
+      <div class="topbar-links">
+        <button class="text-btn" id="tradeLoginBtn">Trade customer login</button>
+        <a href="balloon-designs.html">Balloon quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand" aria-label="Party with Style home">
+        <img src="assets/party-with-style-logo.png" alt="Party with Style">
+      </a>
+
+      <form class="search-box" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search for party supplies..." aria-label="Search products">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="accountBtn" aria-label="Account">
+          <span class="icon">♡</span><span>Account</span>
+        </button>
+        <button class="cart-trigger" id="cartTrigger" aria-label="Open cart">
+          <span class="cart-icon">🛒</span>
+          <span>Cart</span>
+          <strong id="cartCount">0</strong>
+        </button>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+    </div>
+
+    <nav class="category-nav" id="categoryNav">
+      <div class="container category-nav-inner">
+        <button class="category-link active" data-filter="all">Shop All</button>
+        <button class="category-link" data-filter="Tableware">Tableware</button>
+        <button class="category-link" data-filter="Accessories">Accessories</button>
+        <button class="category-link" data-filter="Decorations">Decorations</button>
+        <button class="category-link" data-filter="Themes">Themes</button>
+        <a class="category-link balloon-link" href="balloon-designs.html">🎈 Balloon Designs</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bubble bubble-1"></div>
+      <div class="hero-bubble bubble-2"></div>
+      <div class="hero-bubble bubble-3"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">SHOP ONLINE</span>
+          <h1>Make every celebration <span>pop.</span></h1>
+          <p>Browse selected party ranges, build your cart and order online. From tableware and themed accessories to balloon installations, Party with Style makes party planning quick and easy.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop">Shop party ranges</a>
+            <a class="btn btn-light" href="balloon-designs.html">View balloon designs</a>
+          </div>
+          <div class="hero-points">
+            <span>✓ Guest checkout</span>
+            <span>✓ Trade customer login</span>
+            <span>✓ Stock visibility</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="logo-card">
+            <img src="assets/party-with-style-logo.png" alt="Party with Style">
+            <div class="confetti c1">●</div>
+            <div class="confetti c2">★</div>
+            <div class="confetti c3">●</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefit-grid">
+        <div><span>🚚</span><strong>Delivery options</strong><small>Calculated at checkout</small></div>
+        <div><span>🔒</span><strong>Secure checkout</strong><small>Payment gateway ready</small></div>
+        <div><span>🏪</span><strong>Trade customers</strong><small>Login for account ordering</small></div>
+        <div><span>🎈</span><strong>Balloon designs</strong><small>Request an official quote</small></div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow pink">FEATURED RANGE</span>
+            <h2>Unicorn Party</h2>
+            <p>Build the theme by mixing tableware and matching accessories.</p>
+          </div>
+          <div class="view-controls">
+            <label for="sortProducts">Sort by</label>
+            <select id="sortProducts">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="shop-layout">
+          <section class="products-panel">
+            <div class="filter-row">
+              <button class="pill active" data-filter="all">All</button>
+              <button class="pill" data-filter="Tableware">Tableware</button>
+              <button class="pill" data-filter="Accessories">Accessories</button>
+              <button class="pill" data-filter="Decorations">Decorations</button>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+            <div class="empty-state" id="emptyState" hidden>
+              <h3>No products found</h3>
+              <p>Try another search or category.</p>
+            </div>
+          </section>
+
+          <aside class="cart-panel desktop-cart" id="desktopCart">
+            <div class="cart-panel-head">
+              <div>
+                <span class="eyebrow pink">YOUR CART</span>
+                <h3><span id="desktopCartCount">0</span> item(s)</h3>
+              </div>
+              <span>🛍️</span>
+            </div>
+            <div class="cart-items" id="desktopCartItems"></div>
+            <div class="cart-empty" id="desktopCartEmpty">
+              <div>🛒</div>
+              <strong>Your cart is empty</strong>
+              <small>Add products to see them here.</small>
+            </div>
+            <div class="cart-totals">
+              <div><span>Subtotal</span><strong id="desktopSubtotal">R0.00</strong></div>
+              <div><span>Delivery</span><small>Calculated at checkout</small></div>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to checkout</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="match-section">
+      <div class="container">
+        <div class="section-heading compact">
+          <div>
+            <span class="eyebrow">COMPLETE THE PARTY</span>
+            <h2>Everything should match.</h2>
+          </div>
+          <p>Product suggestions can be shown below each item so customers can easily build a complete theme.</p>
+        </div>
+        <div class="match-cards">
+          <article><span>🍽️</span><h3>Tableware</h3><p>Plates, cups, napkins and table covers.</p><button data-jump-filter="Tableware">Shop tableware →</button></article>
+          <article><span>✨</span><h3>Accessories</h3><p>Headbands, wands, badges and party extras.</p><button data-jump-filter="Accessories">Shop accessories →</button></article>
+          <article><span>🎈</span><h3>Balloon styling</h3><p>Garlands, arches, pillars and balloon bouquets.</p><a href="balloon-designs.html">View designs →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trade-banner">
+      <div class="container trade-inner">
+        <div>
+          <span class="eyebrow">EXISTING RETAILER?</span>
+          <h2>Order through your customer account.</h2>
+          <p>Registered trade customers can sign in, retain delivery details and order from their applicable catalogue.</p>
+        </div>
+        <button class="btn btn-dark" id="tradeBannerBtn">Trade customer login</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="assets/party-with-style-logo.png" alt="Party with Style"><p>Partyware, themed ranges and balloon designs for celebrations of every size.</p></div>
+      <div><h4>Shop</h4><a href="#shop">Party ranges</a><a href="balloon-designs.html">Balloon designs</a><a href="#shop">New arrivals</a></div>
+      <div><h4>Customer</h4><button class="footer-button" id="footerLoginBtn">Trade login</button><a href="#shop">Guest shopping</a><a href="balloon-designs.html#quote">Request a quote</a></div>
+      <div><h4>Need help?</h4><p>Connect this section to your real telephone, email and store information before launch.</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Party with Style</span><span>Front-end prototype • Payment gateway integration required for live checkout</span></div>
+  </footer>
+
+  <!-- Mobile cart drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head"><h3>Your Cart</h3><button id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="mobileCartItems"></div>
+    <div class="cart-empty" id="mobileCartEmpty"><div>🛒</div><strong>Your cart is empty</strong><small>Add products to get started.</small></div>
+    <div class="drawer-footer">
+      <div class="drawer-total"><span>Subtotal</span><strong id="mobileSubtotal">R0.00</strong></div>
+      <button class="btn btn-primary btn-block" id="mobileCheckoutBtn">Proceed to checkout</button>
+    </div>
+  </aside>
+
+  <!-- Trade account modal -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card login-card">
+      <button class="modal-close" data-close-modal="loginModal">×</button>
+      <span class="eyebrow pink">REGISTERED CUSTOMER</span>
+      <h2>Trade customer login</h2>
+      <p>Demo login screen. Connect this form to your customer database or e-commerce platform.</p>
+      <form id="loginForm">
+        <label>Email address<input type="email" required placeholder="name@company.co.za"></label>
+        <label>Password<input type="password" required placeholder="••••••••"></label>
+        <div class="form-actions"><button class="btn btn-primary btn-block" type="submit">Sign in</button></div>
+      </form>
+      <div class="modal-note">New trade customer? <button id="registerTradeBtn">Register your account</button></div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card checkout-card">
+      <button class="modal-close" data-close-modal="checkoutModal">×</button>
+      <span class="eyebrow pink">CHECKOUT</span>
+      <h2>Delivery & payment</h2>
+      <div class="checkout-grid">
+        <form id="checkoutForm">
+          <h3>1. Customer details</h3>
+          <div class="two-col">
+            <label>First name<input name="firstName" required></label>
+            <label>Last name<input name="lastName" required></label>
+          </div>
+          <label>Email<input type="email" name="email" required></label>
+          <label>Mobile number<input type="tel" name="phone" required></label>
+
+          <h3>2. Delivery</h3>
+          <label>Delivery method
+            <select name="delivery" id="deliveryMethod">
+              <option value="courier">Courier delivery - calculated on live integration</option>
+              <option value="collect">Collection</option>
+            </select>
+          </label>
+          <label>Delivery address<textarea name="address" rows="3" required></textarea></label>
+
+          <h3>3. Payment</h3>
+          <div class="payment-placeholder">
+            <strong>Secure payment gateway</strong>
+            <span>Connect PayFast / Peach Payments / Yoco or your chosen gateway here.</span>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Place demo order</button>
+        </form>
+        <div class="checkout-summary">
+          <h3>Order summary</h3>
+          <div id="checkoutItems"></div>
+          <div class="summary-total"><span>Subtotal</span><strong id="checkoutSubtotal">R0.00</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
